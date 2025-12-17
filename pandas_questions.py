@@ -30,7 +30,6 @@ def merge_regions_and_departments(regions, departments):
     """
     regions = regions.copy()
     departments = departments.copy()
-    
     regions['code'] = regions['code'].astype(str)
     departments['region_code'] = departments['region_code'].astype(str)
 
@@ -43,9 +42,9 @@ def merge_regions_and_departments(regions, departments):
     )
 
     merged = merged.rename(columns={
-        'code_reg': 'code_reg', 
+        'code_reg': 'code_reg',
         'name_reg': 'name_reg',
-        'code_dep': 'code_dep', 
+        'code_dep': 'code_dep',
         'name_dep': 'name_dep'
     })
 
@@ -64,20 +63,20 @@ def merge_referendum_and_areas(referendum, regions_and_departments):
     referendum = referendum.copy()
     regions_and_departments = regions_and_departments.copy()
 
-    #Standardize
+    # Standardize
     referendum['Department code'] = referendum['Department code'].astype(str)
-    
-    #Filter out 'Z' 
+
+    # Filter out 'Z'
     referendum = referendum[~referendum['Department code'].str.contains('Z')]
 
     referendum['Department code'] = referendum['Department code'].str.zfill(2)
 
-    #Standardize
+    # Standardize
     regions_and_departments['code_dep'] = (
         regions_and_departments['code_dep'].astype(str).str.zfill(2)
     )
 
-    #Merge
+    # Merge
     merged = pd.merge(
         referendum,
         regions_and_departments,
@@ -86,6 +85,7 @@ def merge_referendum_and_areas(referendum, regions_and_departments):
     )
 
     return merged
+
 
 def compute_referendum_result_by_regions(referendum_and_areas):
     """Return a table with the absolute count for each region.
@@ -123,7 +123,7 @@ def plot_referendum_map(referendum_result_by_regions):
 
     merged_geo.plot(column='ratio', legend=True, figsize=(10, 10))
     plt.title("Referendum Results: Ratio of Choice A")
-    
+
     return merged_geo
 
 
